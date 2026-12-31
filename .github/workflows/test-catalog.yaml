@@ -1,6 +1,6 @@
-name: Test viewpoint catalog
+name: Test case catalog
 
-# main の状態のテスト名からテスト観点カタログを作り、GitHub Pages に公開する。
+# main の状態のテスト名からテストケースカタログを作り、GitHub Pages に公開する。
 on:
   push:
     branches: [main]
@@ -19,7 +19,7 @@ jobs:
     secrets: inherit
 
   publish:
-    name: Publish test viewpoint catalog
+    name: Publish test case catalog
     needs: test
     if: needs.test.outputs.code-changed == 'true'
     runs-on: ubuntu-latest
@@ -38,10 +38,10 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: pytest-report
-      - name: Render test viewpoint catalog
+      - name: Render test case catalog
         uses: kenyamaneko/overload-party-common/.github/actions/test-catalog@main
         with:
-          title: newsfeed テスト観点カタログ
+          title: newsfeed テストケースカタログ
           sections: |
             外から見た振る舞い:newsfeed:pytest-junit:pytest-report.xml:tests.test_main,tests.test_runner,tests.test_publisher
             内部の挙動:newsfeed:pytest-junit:pytest-report.xml:tests.test_config,tests.test_dedup,tests.test_fetcher,tests.test_logging_config,tests.test_secret_manager,tests.test_summarizer
