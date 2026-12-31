@@ -1,7 +1,7 @@
 name: CI
 
 # PR の品質ゲート。main への push では test-catalog.yaml から呼ばれ、
-# テスト観点カタログの元になる。
+# テストケースカタログの元になる。
 on:
   pull_request:
     branches: [main]
@@ -74,7 +74,7 @@ jobs:
         with:
           xml-path: pytest-report.xml
           title: テスト結果
-      # 同一 run 内でテスト観点カタログを組むためだけに使うので保持は最短にする
+      # 同一 run 内でテストケースカタログを組むためだけに使うので保持は最短にする
       - name: Upload test results
         uses: actions/upload-artifact@v4
         with:
